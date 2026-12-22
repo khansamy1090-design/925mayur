@@ -1,0 +1,323 @@
+BUILD SILVERDESK | JEWELLERY SHOWROOM & WAREHOUSE ACCOUNTING
+
+Act as the full-stack developer, UI designer and QA engineer for this existing private application. Build the complete working responsive web app inside the current Google AI Studio project. Write the actual files, run the build and tests available here, and open a working preview. Do not stop at a proposal, wireframe, first screen or code snippets in chat.
+
+01  PRODUCT CONTRACT
+
+The product name is Silverdesk. A silver jewellery business has one book across Showroom and Warehouse, with one owner using 2–3 computers and a mobile. Staff access is controlled. Keep the business-facing interface in simple English and match the v6 design and wording below. Use English labels even when I give feedback in Hinglish. Keep every listed view, button, shortcut, filter, form field, calculation and export.
+
+If this project already contains my Silverdesk v6 code, inspect the root package, scripts/build.mjs, v6-source/web, client, api and supabase files first. Preserve the working visual components, typography, icons, layout, filenames where practical and PDF design. Work on a copy. If starting from a blank project, use this entire prompt as the specification. No old source is required. If Silverdesk-v6-UI-Reference.txt is supplied, it holds visual reference material from my own app. Use its CSS, SVG and screen structures for appearance. Its empty screen states are illustrative. Bind all states to real logic.
+
+Keep the previous navigation and overall layout as the primary acceptance criteria. Sections 02–11 specify the v6 interface and workflow. Sections 12–15 give explicit accounting, security and storage corrections and override any conflicting legacy behaviour. Put any necessary new controls inside the relevant existing form or an owner-only setting. Maintain the sidebar, home layout, core actions and invoice design. Sections 16–17 specify tests and delivery. Never reintroduce a known bug for visual similarity.
+
+Keep the scope to private jewellery bookkeeping. No public storefront, marketing homepage, manufacturing departments, subscription tiers, AI chat, extra sidebar modules, analytics on the home screen, unsolicited tax calculations, Firebase, Firestore or external AI calls. The deployed application must work without a Gemini key. Do not publish anywhere, push a repository, run migrations on a live database or access production data.
+
+Start with an empty book. All customers, transactions, expenses, advances, stock, items, packets, balances and business audit records must be empty. Configure just the owner identity, empty profile, two locations and default shortcuts. Never seed a production project. Do not include a default password, a real email address, a hard-coded API key or real customer information. Test fixtures belong only in isolated tests.
+
+Use an internal implementation checklist. Work in passes covering shell and navigation, masters, transactions, reports, PDFs, backend, security, then verification. Wire features through end to end. A successful button click must produce its real result. Continue through all passes without waiting for layout approval. If limited by the current environment, finish all independent files and report the exact remaining external step.
+
+02  VISUAL SYSTEM AND SIGN-IN
+
+Recreate a restrained, light, high-contrast accounting workspace. The desktop has a fixed white left sidebar, sticky white top bar, and very pale blue-grey content. Avoid decorative banners, stock photos, charts, large gradients, oversized cards and dark themes. Use local Inter at 400, 500, 600 and 700 weights, with tabular numerals and a fallback that supports ₹. Use thin Lucide-style outline icons, rounded strokes and consistent baselines. Preserve third-party font and icon licence notices.
+
+Use these exact visual values.
+• Background #f6f8fc, paper #ffffff, headings #141e35, text #455269, muted text #68758b, borders #e3e8f0, primary #245ef5, active navigation text #215df3 on #eaf1ff.
+• Base 16 px. Main heading 30 px, weight 700, line height 1.25, letter spacing −1.05 px. Section headings 18 px semibold. Small captions 13 px. Left-align names and categories. Right-align quantities, weight, money and totals. Use thin row separators.
+• At 1440 px, sidebar 232 px, top bar 72 px, page padding 30 px horizontally and 25 px at top, grid gap 20 px. Limit main content to 1760 px. At widths ≥1500 use 249/35/23 for sidebar/padding/gap. At ≤1320 use 211/24/17. At ≤1140 use 192/19/15. Collapsed sidebar 76 px. Standard cards are white with 14 px corners, 1 px borders and subtle shadows. Form blocks use about 22 px padding. Normal buttons are 41 px high, 8 px radius, with a 9 px icon gap. Secondary buttons are bordered white. Primary actions are solid blue with white text. Dialogs have 17 px corners, a close button and visible actions, with scrollable content up to 90dvh.
+• Use the following blue faceted diamond SVG unchanged as the app mark and favicon. The business logo for PDFs is independently configurable.
+<svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><g fill-rule="evenodd">
+<path d="M1 15.4 10.3 4h10L11 15.4z" fill="#3b7aff"/>
+<path d="M14 15.4 22.5 4h10L24 15.4z" fill="#669aff"/>
+<path d="M27 15.4 34.2 5.7 43 15.4z" fill="#235aff"/>
+<path d="M1 17.6h10.2L20.8 40z" fill="#2256ec"/>
+<path d="M13.8 17.6H30L22 39z" fill="#1652f2"/>
+<path d="M32.7 17.6H43L23 40z" fill="#4b87ff"/>
+</g></svg>
+
+Launch with a small centred mark and Silverdesk while resolving the session. Signed-out view has a centred white 438 px maximum width card, 20 px radius, 38 px desktop padding, subtle shadow, pale blue radial wash on #f5f7fb, and mobile padding 23 px horizontally. Show mark and Silverdesk, heading “Sign in”, subtext “Open your showroom and warehouse accounts.”, Email address, Password, eye reveal/hide icon, inline error, full-width blue Sign in button and lock icon “Owner access only” in owner-only mode. Inputs and button are 48 px high. Show “Signing in…” while pending. Authenticated accounts only. If configuration is missing, use “Connection needed” with “Try again” and a useful explanation. Support the isolated visual preview described later.
+
+03  NAVIGATION AND GLOBAL CONTROLS
+
+Use this exact sidebar order and icon mapping. Use the names in parentheses only as icon identifiers.
+• First group without a heading — Dashboard (LayoutDashboard)  ·  Inwards (ArrowDownToLine)  ·  Outwards (ArrowUpFromLine)  ·  Payments (Wallet)  ·  Stock (Boxes)
+• Masters — Customers (Users)  ·  Staff master (ContactRound)  ·  Items (Package)  ·  Packets (Layers)
+• Accounts — Customer ledger (BookUser)  ·  Silver register (Coins)  ·  Cash register (WalletCards)  ·  Reports (ChartColumnBig)
+• Bottom group above the lower edge — Shortcuts (Keyboard)  ·  Settings (Settings)
+• Reports flyout — Daily reports (FileText)  ·  Financial reports (FileChartColumn)  ·  Rate cut report (ChartSpline)  ·  All transactions (ReceiptText)
+• Settings flyout — Company profile (Building2)  ·  Supabase (Database)  ·  User management (UserRoundCog)  ·  Audit trails (History)
+
+Place the 36 px mark and bold Silverdesk brand above the nav. Clicking the brand returns to Dashboard. Use 42 px high nav rows with 8 px corners, 19 px icons, 13 px gaps, active pale blue fill, muted uppercase group headings and chevrons for flyouts. Keep the bottom group pinned and the main nav scrollable. Highlight the parent of the active submenu. Close flyouts on Escape, outside click, scroll or selection. Keep all popovers inside the viewport.
+
+Top left has Toggle navigation, a divider, then a location selector with a store or warehouse icon. Choices are All locations, Showroom, Warehouse. Start with All locations. Scope stock, registers, parties’ balances, reports, exports, notifications and staff list consistently. A transaction always belongs to one physical location. Default to Showroom when entering from All locations. Retain the selected location for the next entry. Never save a transaction to All locations.
+
+Top right has the search field “Search customers, items, bills…” with Ctrl K chip, a bell, divider, round initials avatar with sync dot, owner name, role and sync text, then a down chevron. Use real connection state. Account popover shows company name or My showroom, workspace status, Company profile, User management, Audit trails, Supabase and Sign out.
+
+• Ctrl+K or clicking search opens a focused Search dialog. Search screens, customer name/ID/contact, item code/name/category, bill reference, party, location, note and line items. Group hits under Screens (up to 4), Customers (5), Items (5) and Transactions (6). Empty search shows screens and Recent transactions. Support Enter, Escape, no-result state and direct navigation to the correct record, stock detail, party ledger or bill.
+• Bell opens Account updates with location, date, pending or excess rate-cut weight, and count of parties with open dues. Both rows navigate to their actual report/filter. Clear the unread dot on view.
+• Date controls offer Today, Yesterday and Choose a date. Range controls offer From, To and This month, with invalid ranges prevented. Use Asia/Kolkata business dates, editable transaction dates defaulting to today, and server-generated timestamps. Display dates like 13 Dec 2026 and times like 9:02 PM. Use en-IN currency grouping, ₹, no decimals for exact whole rupees, two for fractional amounts and exactly three decimals with “ g” for silver.
+• Preserve New entry menus where v6 exposes them. They include the first six quick actions plus Advance deposit and Advance payment. Show meaningful empty states, record counts, loading and inline errors, visible focus, success messages, and keyboard-accessible modal close and row actions. Preserve unsaved edits when opening dialogs or switching away.
+
+04  DASHBOARD AND SHORTCUTS
+
+Dashboard is a shortcut launcher only. Within the main area show just “Dashboard”, a right-aligned Customize button with SlidersHorizontal and the grid of pinned shortcuts. No metric tiles, totals, sales charts, welcome panel, balances, recent lists, transaction feed or New entry button on this page. Financial summaries live on the relevant internal pages.
+
+At standard desktop widths use 4 equal columns and 3 default rows. Card gap clamp(16px,1.55vw,26px), min-height clamp(151px,20vh,203px), padding clamp(18px,1.76vw,29px), white fill, 18 px radius, 1 px #e1e6ef border and very light shadow. Each card has a coloured rounded-square icon top left, shortcut key chip top right when assigned, action name semibold bottom left, and muted ArrowUpRight bottom right. Icon panel width clamp(48px,4vw,61px), 29% corner radius, subtle lighter-to-deeper colour gradient, white glyph. Hover lifts the card 3 px. Chip example “Alt + S”. Use blue #2865fc, green #08af80, purple #8753f5, orange #f48924, cyan #089cb6, pink #ec5381 and grey #68768d.
+
+Implement exactly these 25 actions. Columns are order | label | icon | colour | default keys | destination. The first twelve are pinned. Names separated by / in destinations identify the screen and its tab. “Jewellery / Bullion” is one tab.
+01 | New sale | ShoppingBag | blue | Alt+S | Outwards / Jewellery / Bullion
+02 | New inward | PackagePlus | green | Alt+I | Inwards / Jewellery / Bullion
+03 | Payment in | BanknoteArrowDown | purple | Alt+R | Inwards / Payment
+04 | Payment out | BanknoteArrowUp | orange | Alt+P | Outwards / Payment
+05 | Add expense | ReceiptText | pink | Alt+E | Payments / Expense
+06 | Add customer | UserRoundPlus | cyan | Alt+C | Add customer dialog
+07 | View stock | Boxes | blue | — | Stock
+08 | Customer ledger | BookUser | purple | — | Customer ledger
+09 | Silver register | Coins | purple | — | Silver register
+10 | Cash register | WalletCards | green | — | Cash register
+11 | Rate cuts | ChartSpline | orange | — | Rate cut report
+12 | Daily reports | FileText | blue | — | Daily reports
+
+Available initially, in this order
+13 | Advance in | HandCoins | green | — | Inwards / Customer advance deposit
+14 | Advance out | Wallet | orange | — | Outwards / Customer advance payment
+15 | Add item | PackagePlus | cyan | — | Add item dialog
+16 | All transactions | ReceiptIndianRupee | blue | — | All transactions
+17 | Financial reports | FileChartColumn | purple | — | Financial reports
+18 | Customers | Users | cyan | — | Customers
+19 | Staff master | ContactRound | green | — | Staff master
+20 | Items | Package | orange | — | Items
+21 | Packets | Layers | purple | — | Packets
+22 | Audit trails | History | grey | — | Audit trails
+23 | Company profile | Building2 | blue | — | Company profile
+24 | User management | UserRoundCog | purple | — | User management
+25 | Supabase | Database | green | — | Supabase
+
+Customize opens “Customize dashboard” with On dashboard and a count plus Available shortcuts. Support draggable handles, Up and Down arrows with disabled boundaries, + to add, × to unpin, Defaults, Cancel and Save layout. Work on a temporary copy until Save layout. Defaults restores the twelve pins in the order above and preserves personal keyboard assignments. Persist layout and keyboard mappings per account and sync them. Show a dashed Choose shortcuts tile when no pins remain.
+
+The separate Shortcuts page shows Download PDF, Dashboard, and a table of Quick action | Keyboard shortcut | Show on dashboard. Each row has its icon, action label, current combination or Set keys, clear X and a toggle. Open a Keyboard shortcut dialog, “Press keys now”, Cancel and Save shortcut. Accept Ctrl, Alt or Shift with a letter or digit. Treat Command as Ctrl where appropriate. Reject duplicates, empty assignments and reserved Ctrl+K. Avoid shortcuts while typing, saving or using a modal. Match widget badges immediately. Keyboard actions stay available when unpinned, subject to permissions.
+
+05  MASTER RECORDS
+
+Each master screen has its exact page title, Download PDF, a blue Add button, search across relevant fields, record count, empty state, responsive table, clickable rows and pencil actions. Add and edit in labelled dialogs with required indicators, field validation, Cancel and Add or Save changes. Trim input. Preserve history through internal IDs. Use database-assigned unique codes per workspace. Start numeric master sequences at 101.
+
+Customers
+• Columns — Customer / Party | Customer ID | Mobile | City | GSTIN.
+• Add customer / Edit customer. Fields in order are Customer / Party name (required), Mobile number, Email, City, GSTIN and Address. ID format C-101. Store phone numbers as strings. Use the same party list for sales, purchases and settlements. Clicking the party opens the party ledger. The pencil edits the record. Adding from a transaction selects the new party and preserves the whole draft.
+
+Staff master
+• Columns — Full name | Staff ID | Designation | Location | Mobile.
+• Add staff member / Edit staff member. Full name, Mobile number, Email, Designation, Location and Address. Name and designation required. Choose Showroom or Warehouse. IDs ST-101 onward. Staff details alone never grant access to financial data.
+
+Items
+• Columns — Item name | Item code | Category | Billing method.
+• Add item / Edit item. Required Item name, unique Item code, Category and Default billing method with By weight or Per piece. IDs I-101 onward. Normalize codes to uppercase, trim and reject duplicates, including case-only duplicates. Code maximum 30 characters. Lock an item code once it is used in opening stock or transactions. Keep stable item IDs and historical invoice snapshots. Item codes are useful for entry, stock and search.
+
+Packets
+• Columns — Packet name | Packet ID | Weight per packet.
+• Add packet / Edit packet. Unique Packet name and positive Weight per packet (g), three decimal places. IDs PK-101 onward. Choosing a preset fills the weight. Changing the master must preserve existing invoice deductions.
+
+06  INWARDS AND OUTWARDS
+
+Inwards tabs, in order — Jewellery / Bullion, Customer advance deposit, Payment.
+Outwards tabs, in order — Jewellery / Bullion, Customer advance payment, Payment.
+The first tab opens by default. On small screens abbreviate the centre tab to Advance. On both pages put All transactions at the top right. Use a stacked main form on the left and sticky summary on the right. Give the summary clamp(287px,24vw,355px) width on large desktop. Use 293 px at ≤1300, 268 px at ≤1130, and a single-column flow at ≤780. A fresh form starts today with the current location and one blank item.
+
+Every bill has Party details with Date, Customer / Party, Location and inline Add customer. Party is a searchable list of saved names and IDs. Show Remarks / Transaction ID below the lines, maximum 300 characters. Provide Invoice summary, Save invoice, Clear form and the After entry party balance. Confirm discarding changes. Reset only after confirmed save. An inward bill is a purchase. An outward bill is a sale.
+
+Each numbered Item 1, Item 2, … has
+• Item code with both type-to-search and selectable suggestions. Accept manual entry of a known code. Resolve it against Items and fill the read-only Item name. Show available pieces and actual silver for this code, location and date. Reject an unknown code and offer Add item.
+• Quantity as a positive integer, default 1. Billing method with By weight or Per piece. Default from the item. Changing mode must not carry hidden values into totals. Offer Remove on additional rows. Keep at least one editable row.
+• By weight fields — Gross weight with packets (g), Purity / touch (%) default 100 and editable up to 100 with three decimal places, and a Packet deductions section with Add packet.
+• Each removable packet line has Packet type, Weight each (g), Packets and read-only Total weight. A manually entered packet weight must work without a preset. Support multiple packet types under one item, including different weights and quantities. Use “Packet” for the manual option on customer-facing output. Show the running Packets, Actual silver and Fine silver for this item.
+• Next row — Silver rate (₹/g), Silver discount (₹), Making rate (₹/g), Making discount (₹). Discounts are flat amounts for that line. Silver, Making and Line total recalculate on every edit.
+• Per piece has Price per piece (₹) and Quantity. Hide packet and rate inputs for pure piece pricing. Retain the separate physical inventory treatment for weighed stock in section 12.
+• Add another item appends to the same party, date and invoice. Allow both billing methods together. From two items onward show Items on this bill with Item | Qty | Fine silver | Making charges | Amount. The making column shows the per-gram rate. Do not lose previous rows on adding, removing or switching items.
+
+Within By weight, show the Packets, Actual silver and Fine silver strip directly below deductions. Display Silver, Making and Line total beneath the rate/discount controls. Keep a dedicated summary card alongside the input sections. The live Invoice summary shows line count and piece count, Gross weight, Packet weight, Fine silver, Silver amount, Making charges, Per-piece amount, Total silver weight and Total amount. Match the highlight rules in section 11 before and after saving. Add “After entry” with projected outstanding fine silver, converted silver value if applicable, making charges and per-piece balance, labelled with the date and scope. Changing a rate to zero or clearing it updates the summary immediately. Preserve issue-specific input and focus on validation errors.
+
+After a confirmed cloud save show Saved to Supabase and open the actual saved document. Show the confirmation, company heading, bill details, item table, notes, balance after this entry, Party ledger, Close and Download PDF. Reopening a bill must show the original item category, contact details, rates, discounts, weights and charges. Later master edits cannot rewrite issued paperwork.
+
+07  ADVANCES, SETTLEMENTS AND PAYMENTS
+
+Common fields where applicable — Date, Customer / Party, Location, Remarks / Transaction ID, Payment mode. Modes in order — Cash, UPI, Bank transfer, Card, Cheque. An amount of money is always linked to a mode. A purely physical receipt does not create a cash entry. Keep Save advance, Save payment, Save expense and Clear form. Summary numbers must reflect the direction and input instantly.
+
+Customer advance deposit and Customer advance payment
+• Use two options, Silver metal and Making charges.
+• Silver metal uses Gross weight (g), Purity / touch (%) default 100 and read-only Fine silver. Inwards increases physical fine silver and the party credit. Outwards decreases physical fine silver and records our advance paid.
+• Making charges uses Amount received or Amount transferred and Payment mode. Inwards increases cash, Outwards decreases cash. Apply the corresponding party settlement logic in section 12. Show the projected remaining balance and generate an advance receipt.
+
+Payment tab in both Inwards and Outwards
+• A Settlement method selector has Physical silver and Cash against silver. Use customer-facing headings that reflect received or transferred. Never silently copy amounts from an inactive method.
+• Physical silver uses Physical silver received or Physical silver given with Gross weight (g), Purity / touch (%) and Fine silver. The adjacent Cash received or Cash transferred section includes Making charges (₹), Courier charges (₹) and Payment mode. Preview the physical and cash effects separately. Adjust party fine dues by fine weight, making dues by the making component, cash by making plus courier and the physical silver register by actual fine movement. Record an excess in the correct advance bucket.
+• Cash against silver has Amount received or Amount transferred, Payment mode, Silver rate cut with Silver amount, Rate per gram and read-only Silver weight, then Making charges and Courier charges. Show a split, total and Difference. Block saving until the total equals the sum of its entered components in paise. Use a positive rate and amount for a real rate cut. This converts a gram liability to cash without moving physical silver. Show the signed change in the Rate cut report. A pre-priced bill uses the separate linked allocation rule in section 12 so it cannot be converted twice.
+• For all payments show Fine silver where relevant, Silver amount, Rate cut weight, Making charges, Per-piece amount when applicable, Courier charges, Payment mode, Cash in or Cash out and the projected party balance. Preserve a proper payment receipt and drill-down.
+
+Payments opens “Payments & adjustments” with Direct payments and Expense tabs.
+• Direct payments has Transaction type containing Making charges received, Making charges transferred, Pure silver return, Per-piece payment received, Per-piece payment transferred. For cash types require amount and payment mode. For Pure silver return require gross, purity and computed fine weight. Update the appropriate party bucket and register only. A silver return is physical silver given back to the party. For an advance being returned, clear the matching customer credit first. If a matching balance is missing, require an explicit allocation and explanation.
+• Expense uses Date, Location, Expense amount (₹), Payment mode and required Reason for expense. No party is needed. Record a cash outflow and include the expense once in the expense report, cash register and financial summary. No metal effect. Generate a receipt.
+
+Use this reference map. Columns are transaction meaning | list badge | reference prefix | badge colour.
+Jewellery sale | Outward | OUT | blue
+Jewellery purchase | Inward | IN | green
+Physical silver received | Payment in | RCV | green
+Physical silver given | Payment out | PAY | orange
+Cash against silver received | Payment in | RCV | green
+Cash against silver paid | Payment out | PAY | orange
+Customer advance deposit | Advance in | ADV | purple
+Customer advance payment | Advance out | ADV | purple
+Making charges received | Payment in | RCV | green
+Making charges transferred | Payment out | PAY | orange
+Per-piece payment received | Payment in | RCV | green
+Per-piece payment transferred | Payment out | PAY | orange
+Pure silver return | Silver return | RET | purple
+Expense | Expense | EXP | orange
+Use one atomic, increasing transaction sequence per business, starting at 1001. For example the first purchase can be IN-1001 and the next sale OUT-1002. Allocate references only on the server. Keep a separate immutable unique internal ID. Never reuse a posted reference or allocate by counting browser rows.
+
+08  STOCK, LEDGERS AND REGISTERS
+
+Stock
+• Heading actions — date selector, Download PDF, New inward. Show Item codes, Quantity, Actual silver and Fine silver metric cards here. Search by Item, code or category with an All categories filter and count.
+• Table — Item | Item code | Category | Quantity | Actual silver | Fine silver. Compute balances as of the selected business date and location. Click an item for its name, code, category, date, and separate Showroom and Warehouse quantity, actual and fine weight rows. Offer Edit item and New sale. Preselect that item on the sale form.
+• Show loose metal receipts, returns, advances and settlements in Silver register. They do not create jewellery pieces. Download the filtered Remaining stock report.
+
+Customer ledger
+• Heading with date selector and Download PDF. Two clickable summaries, To collect and Advance paid, showing rupees and fine grams in their own units. Clicking filters the list. Search customer names, IDs and contact details. Offer All balances, To collect, Advance paid, Advance received and To pay.
+• Base columns — Customer / Party | Customer ID | Fine silver | Making charges | Per piece | Entries. Where fixed-price silver is outstanding, expose its “Silver amount” separately in the party summary, breakdown and export. Include it exactly once in rupee totals. Show party initials, counts, labelled chips per bucket, filtered totals and a useful empty state including View all balances.
+• Customer owes the shop → To collect in red #be243b on #fff0f2. Unused extra payment by the shop → Advance paid in green #00754f on #e4f8ee. Unused credit deposited by the customer → Advance received in indigo #475a99 on #eef2fc. Amount owed by the shop → To pay in slate #475569 on #eff3f8. Settled balances are neutral. Retain text labels so colour is never the only signal. Apply consistently to previews, details and ledger PDFs. Invoice total colours are a different rule.
+• Party detail — All customer ledgers back link, party name, ID and city, date selector, Download PDF, Receive payment with party preselected. Show Fine silver, Making, Per piece and any Silver amount balances. Ledger entries table has Date | Reference | Type | Silver change | Making change | Piece change, with converted rupees separately identifiable when present. Rows open transaction details. Treat historic rows as signed changes and balance cards as closing positions as of the given date.
+
+Silver register
+• Show Opening balance, Silver in, Silver out and Closing balance. Columns Date | Reference | Party / Reason | Movement | Silver in | Silver out | Balance. Use fine grams throughout. Increases include purchased fine silver, physical receipts and metal deposits. Decreases include sold physical fine silver, physical silver given, metal advances paid and returns. Cash rate cuts have zero physical effect.
+
+Cash register
+• Show Opening balance, Cash in, Cash out and Closing balance. Columns Date | Reference | Party / Reason | Mode | Cash in | Cash out | Balance. Filter by All payment modes or one of the five modes. Record incoming and outgoing real cash, bank, card, UPI and cheque movements with their mode. Invoice creation alone is not a payment. Include courier actually paid or received. Expenses deduct once.
+
+Both registers use selected location, date, search, counts, clickable references, true opening and running balances, Download PDF. Compute running positions chronologically then display latest first. Search can narrow displayed lines without changing true balances. Explicitly label when totals include lines hidden by text search.
+
+09  REPORTS AND ALL TRANSACTIONS
+
+Reports is a submenu with four working destinations. Preserve their exact names and options. Every destination has a PDF export matching its selected tab, time period, location and filter scope.
+
+Daily reports — Date selector, Sales, Inwards, Outwards, Remaining stock, Rate cuts. Sales contains sales only. Inwards covers inbound activity, Outwards covers outbound activity. Remaining stock is the end-of-day position. Daily rate cuts are scoped to the selected day with prior balance carried in.
+
+Financial reports — From, To, This month. Tabs Summary, Sales, Purchases, Payments, Expenses, Rate cuts, Remaining stock. Summary columns Account | Total for period. Include Sales invoiced, Purchases invoiced, Making charged on sales, Expenses, Cash in, Cash out including expenses, Net cash flow, Physical silver in, Physical silver out, Net fine silver movement, Incoming rate cuts and Outgoing rate cuts. Keep invoiced rupees distinct from actual cash and separate from open metal. Use date bounds inclusively. Default to month-to-date. The stock tab shows the closing snapshot, not only movements inside the range.
+
+Rate cut report — From, To, This month, Search entries, Download PDF. Cards Opening pending or Opening excess, Rate cuts in, Rate cuts paid, Pending rate cut or Excess cut. Table Date | Reference | Party / Reason | Rate (₹/g) | Rate cuts in | Rate cuts paid | Net pending. Inbound cuts increase pending grams. Outbound cuts reduce them. A negative closing position is labelled Excess cut. Retain the sign internally. A payment against an already converted rupee line is not a new cut.
+
+All transactions — Through-date selector, Download PDF, search by customer, item, code, reference, remarks, mode or location, All types filter and record count. Show Transactions, Fine silver, Invoice value and Net cash flow metric cards. Label gross fine movement as the sum of magnitudes and keep it distinct from net stock. Table Reference | Customer / Party | Type | Location | Silver weight | Amount | Date | actions. Distinguish cut weight with “cut”. Each row and ellipsis must work. Provide View details, Download PDF and Party ledger when a party is present. The list PDF has Reference, Date, Party / Reason, Type, Location, Fine silver and Amount. Use the same transaction-list component under the relevant report tabs.
+
+10  SETTINGS AND OWNER MENU
+
+Company profile — Business details card with Company name, Mobile number, Email, Website, GSTIN, PAN, Company address and Invoice note. Require name and address for saving the profile. Put Save changes below. Adjacent card has Company logo, preview, Upload logo and Remove. Accept validated PNG, JPEG and WebP up to 1.5 MB. Show header and watermark usage. Store the validated logo as a private asset. Store an asset version for historical bills. A Cloud workspace card links to Supabase settings. Support Download PDF.
+
+Supabase — Show Cloud workspace with Status, Project (safe host only), Last sync, Revision, Sync now and Sign out. Second card “Phone and computer” explains access from another authorised session. Preserve Connected, Sync paused, Saving…, Synced, New changes, Retrying and Retry now. A healthy green indicator requires a real successful authorised read or write. Show an orange waiting indicator on connectivity issues. Do not reveal credentials. The production connection comes from deployment configuration. Other devices never have to paste any keys.
+
+User management — List User | Role | Module access | Status. Search, Add user, Edit user and Download PDF. Fields Full name, Email, Role, Active/Inactive and access checkboxes named Dashboard, Inwards, Outwards, Payments, Stock, Masters, Customer ledger, Registers, Reports, Settings. Initial owner U-101 has All modules. Preserve the owner. Keep a clear distinction between staff directory records and provisioned accounts. Follow section 14 for enforcement.
+
+Audit trails — Date | Time | User | Action | Record in descending order. Search activity, count and Download PDF. Include actor, reference, location, server time and reasons for adjustments. Record material changes, permissions, approvals and reversals. Keep secrets and passwords out of logs.
+
+11  PDF, PREVIEW AND PRINT RULES
+
+Generate real downloadable A4 portrait PDFs. Use the same canonical saved document, snapshots, integer/decimal values and formatting for previews and downloads. Wait for fonts and images. Embed a font supporting ₹, retain selectable text where practical and avoid clipped content. Use a white page, thin blue top stripe, navy type, pale blue header row, crisp grid, softly shaded packet notes, fine horizontal dividers and a quiet footer with Silverdesk and page number. Use a full-width totals band within the portrait page. The top left shows the company logo, company name, address, phone, email and GSTIN where present. Centre the company logo as a faint watermark at about 4.4% opacity behind the content on each page. If no custom logo exists use the app diamond. Show a clear fallback for incomplete company details. Wrap long names and addresses.
+
+Purchase invoice title “Purchase invoice · IN-1001”. Sales use “Sales invoice · OUT-…” with their saved reference. Show date, 12-hour time and location on one line. Then show party name, ID, phone, address, city and GSTIN if available. Omit missing fields, placeholders and empty separators.
+
+Exact invoice headers and proportions
+Category | Qty | Gross | Actual silver | Fine silver | Making charges | Amount
+18% | 7% | 13% | 14% | 14% | 18% | 16%
+
+• Show the category saved at entry. Do not append the item code or a second item label to Category. Omit the Purity column from purchase and sales invoices. Purity is still entered for calculations. Make each item easy to read across the page.
+• The column beside Fine silver shows the unit making rate, for example ₹50/g. The invoice summary shows the total making charge after discount.
+• Each packet deduction has its own indented line directly below the category row. An unnamed or manually entered packet must read “Packet · 100 × 0.180 g = 18.000 g”. A named preset may use its saved packet name. Never print Manual or Manual weight on the invoice. Add “Packet total 39.000 g” after that item's packet rows. These rows contain only packet weight arithmetic. Do not add making, silver pricing, discounts or item codes. Omit packet details if there are none.
+• A pure per-piece row has em dashes in weight and making columns, with a short indented line like “Per piece · 20 × ₹1,000 = ₹20,000”. Exclude pure per-piece lines from billed silver weights.
+• Display remarks and the saved Invoice note before the final summary. Final two-column breakdown has Gross weight, Packet weight, Fine silver on the left, Silver amount, Making charges and Per-piece amount on the right. Place the final two total cells together at the bottom of the last page, Total silver weight on the left and Total amount on the right. Never split the two totals across pages. The bottom band should be visually stronger than any intermediate figures.
+• Total amount is always red #c82034, red top border, light rose #ffedf0, even when it consists only of making charges or per-piece money. In a weight-only silver bill highlight Total silver weight in the same red and keep Total amount red too. Once all silver lines have a positive silver rate the weight is neutral navy on #f6f8fb. Only the amount is red. A per-piece-only bill has a neutral zero weight. Making charges or piece prices alone must never switch off a weight highlight.
+• For a mixed bill with priced and unpriced silver, show Total silver weight as the neutral full actual weight. Also show the unpriced subtotal explicitly in red as “Silver billed by weight” with actual grams and the separate fine grams due. Total amount remains red. Never imply that the entire weight is still payable. The entry summary, added-lines list, saved preview and PDF must agree.
+• Repeat company and table headings on every continuation page. Keep each category with its packet lines whenever it fits. Split oversized groups safely, mark continuations and reserve space for page numbers. Avoid blank last pages and covered or clipped rows. The PDF of a previously issued invoice must remain identical in meaning when the item master, company profile, customer address or payment status changes.
+• A payment, advance, return or expense uses its own receipt with Description | Details including only relevant fields. Include transaction name, reference, party or reason, mode, gross silver, touch, fine, rate and cut weight when relevant, money components, remarks and the correctly signed Silver in/out and Cash in/out totals. Keep a party-balance panel in the saved preview. For an expense omit the party link.
+• All 16 export views must work — Customers, Staff master, Items, Packets, Stock, Customer ledger including party detail, Silver register, Cash register, Daily reports, Financial reports, Rate cut report, All transactions, Shortcuts, Company profile, User management and Audit trails. Export every report tab, each saved bill and receipt too. The button shows Preparing… while busy. On failure preserve the record, restore the button and show an actionable error. Filenames such as Purchase-invoice-IN-1001.pdf must be safe on Windows and mobile. Trigger a direct file download or native file share.
+
+12  REQUIRED ACCOUNTING CORRECTIONS
+
+Use these rules even if the supplied v6 code does something different. The calculation conventions below are proposed for the corrected build. Document them for the owner to verify with the shop’s actual settlement policy before going live. Keep the existing workflow and fix discrepancies at their source. Store inputs as exact decimals. Use integer milligrams and paise with properly scaled integer intermediates or a tested decimal library and PostgreSQL NUMERIC. Pass exact decimal strings or scaled integers between client and server. No binary floating-point money arithmetic, rounding with Number.EPSILON or parsing formatted rupee strings. Use deterministic half-up rounding at the stated boundaries. Never round a multiplication early. Show users the rules in the setup guide.
+
+Quantities and weight
+• Quantity and packet count are positive whole numbers. Weights allow 0.001 g steps. Require 0 < purity ≤ 100, up to 3 decimal places. Reject missing or invalid dates, non-finite values, negative inputs, zero or negative net weight and discounts greater than the relevant charge even by ₹0.01. Reject impossible precision instead of silently changing a typed input.
+• Packet total per type = weight each × count. Packet weight per line = sum of all types. Actual silver = gross including packets − packet weight. Gross is the full line weight and is never multiplied by item quantity. Fine silver = roundHalfUp(actual silver × purity / 100, 3). Physical receipts and returns use their own net metal weight × purity / 100. Reject any positive physical line that rounds to zero fine grams.
+• Silver amount = roundHalfUp(actual silver × silver rate − silver discount, 2). Making charges = roundHalfUp(actual silver × making rate − making discount, 2). Use actual silver for both of these. Silver discount must be zero on an unpriced line. Piece value = quantity × unit price, rounded to paise. Sum the posted components per line, then sum posted lines for the document. Total silver weight means the sum of actual silver on billed weight lines. Label fine separately. Grand amount = silver amount + making charges + per-piece amount. Apply discounts exactly once.
+
+Keep physical stock, monetary receivables and gram obligations separate
+• Inwards purchase adds physical pieces and weights. Outwards sale subtracts them. The party obligation is payable on purchases and collectible on sales. Creating an invoice never posts cash by itself.
+• For a blank or zero silver rate the silver obligation is the item's fine grams. There is no silver rupee charge. Making and per-piece components are separately due in ₹.
+• A positive silver rate locks that line's silver value in ₹ using actual weight and its saved discount. Maintain the fine silver movement for physical inventory, but the party's metal component is owed in ₹ only. A positive rate with a full discount has zero silver rupees due. Never book the same silver as both ₹ and grams.
+• In the existing Payment flow show a small conditional open-invoice/component selector when needed. For already priced silver use “Priced silver (₹)” to apply the payment directly to remaining rupees. Let the user pick a bill or accept the oldest matching open balance. Do not ask for a fresh rate or create a second rate cut. A full payment clears that priced component even at non-100% purity. Keep any outstanding making and per-piece dues identifiable.
+• For gram-based balances, Cash against silver uses fine grams cut = roundHalfUp(silver amount / agreed rate per fine gram, 3). This is a monetary settlement of grams. Update the rate-cut report and the party’s gram ledger. Physical stock stays unchanged. Require a positive agreed rate and at least 0.001 g for this operation. On a split settlement record each rupee exactly once. Total money = priced allocation + genuine cut amount + making + courier + any explicitly selected piece allocation. Difference must equal ₹0.00 before saving. Courier affects real cash only.
+• Keep separate open buckets per business, party, location and component. Never offset ₹ against grams or making against per-piece accidentally. Incoming settlements clear receivables first, then leave an Advance received. Outgoing settlements clear payables first, then leave an Advance paid. New sales consume applicable advances received, new purchases consume applicable advances paid. If the same party both supplies and buys, offset opposite open positions of the same component only once and retain the allocations. Preserve the origin of every excess. Show net and breakdown without misclassifying an unused payment as a new sale. Maintain historical as-of balances.
+• Physical returns reduce available physical silver and the correct open party position. Loose silver movements affect the physical register. Billing basis and stock tracking are distinct. Selling a previously weighed item per piece still removes its recorded physical weights. For a uniquely identified remaining lot use the exact residual weight on its last piece. For ambiguous or partial lots require the operator to select the lot and confirm measured weights before posting. A genuinely piece-only item has no invented weight. Do not leave phantom grams at zero quantity.
+• Check quantity, actual and fine grams per item/lot and location, including repeated item codes in the same draft. Reject insufficient stock. For backdated entries, corrections and reversals verify chronological running balances from the affected date through every later posted movement. Reject if any affected balance becomes negative. Test simultaneous sales of the last piece under a real database transaction lock. Never borrow Warehouse stock to cover a Showroom sale.
+• Posted financial entries are immutable. Support owner-authorised correction from the existing transaction detail with reason, compensating reversal and linked replacement when needed. Prevent duplicate reversal. Revalidate downstream stock and payment allocations, keep original history and never silently delete records.
+
+13  SUPABASE AND MULTI-DEVICE SAVES
+
+Use Supabase Auth, PostgreSQL and private storage as the shared backend. Preserve one business workspace and its data across sessions, computers and mobile. Prefer the existing frontend when it is supplied. For a new project use React, TypeScript, Vite and a Node server/API compatible with Vercel. Keep one testable exact calculation module shared with the server and verify financial rules transactionally on the database side. Use a lockfile, clear source folders and migrations. All v6 screens must open in a browser.
+
+• Read SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY from deployment configuration. Include only placeholders in .env.example. Never collect secrets through a public settings form. Keep privileged operations server-only with minimum permissions. Keep owner credentials, tokens, real keys, private uploads and personal records out of source control, generated static files and prompts.
+• Database model should cover workspaces, locations, profiles and logo versions, authenticated memberships and permissions, devices, staff, parties, items, packet presets, user preferences and shortcuts, document sequences, transaction headers, invoice lines, line packets, stock lots, physical movements, cash movements, party postings, due allocations, rate cuts, reversals, audit events and idempotency records. Use relational rows with business-scoped foreign keys, constraints, unique references and useful date, party, item and location indexes. Keep immutable snapshots for issued documents. Derive summaries from authorised transactions and reconciled movements.
+• Never send or rewrite the entire ledger for one edit. Each save submits only one logical operation and a stable unique idempotency key. Persist its committed result. Repeating an identical operation returns the original reference and result. Reject a changed payload using the same key. Generate references atomically, lock affected sequences, stock and allocations in a consistent order, recalculate the posting on the server and commit all related rows and the audit event together or roll back everything. Client-calculated totals are previews. Enforce validation even if the browser is out of date.
+• Simultaneous unrelated entries from four devices should all save once. A conflicting edit of the same master record needs a scoped version check, readable conflict message, preserved draft and recovery options. Never require an entire unrelated ledger to reload and discard a pending sale. Keep unsaved edits through background refreshes. Reconcile uncertain submissions by operation ID first. Prevent double-click, retry and refresh duplicates. A pending transaction must never look confirmed.
+• Sync committed changes to authorised sessions using secure change notifications and/or incremental refresh with a durable cursor. Refresh on focus, reconnect and manual Sync now. Poll about every 30 seconds when visible if needed. Resume sessions with established Supabase refresh mechanisms and handle simultaneous token refresh safely. Display last confirmed sync, failure and retry status. Use bounded retries with backoff for transient network failures. Recover drafts for the same logged-in user after a reload using protected storage and clear them after confirmation or controlled discard. Never store the whole live account in browser storage. Explain offline limitations honestly. Require an authorised server acknowledgement for final posting.
+• Page long tables and compute full-filter totals on the server. A 4 MB book size must never be a single-request save ceiling. Keep the logo out of ledger payloads. Use private, authorised delivery for large exports. Provide a documented, tested backup and recovery procedure for both database records and uploaded assets. Include an operator-run or scheduled daily backup option with retention, access restrictions, failure reporting and restoration into an isolated test project. Do not claim any external backup job is active without proof.
+• A new installation is blank. If a legacy v6 dataset is provided later, supply a separate read-only validation and dry-run importer with duplicate detection, backup instructions and reconciliation of every opening balance, invoice count, party due, physical stock and register. Flag ambiguous priced-silver history for human review. Never auto-run an import or rewrite a live ledger.
+
+14  SIGN-IN, ACCESS AND SECURITY
+
+• Start with an owner provisioned through Supabase Auth and an explicit trusted workspace membership. No public registration or first visitor becoming owner. Set up an authenticated server session using secure HTTP-only cookies, verified identity, origin checks, session renewal, logout and revocation. Use an established Supabase library and supported authentication flows. Never treat a client-supplied role, business ID, email or user ID as proof of access. Prevent caching of private data.
+• Enable row-level security on exposed business tables, deny anonymous access, scope reads and writes to active membership and granted modules and locations, and restrict database functions and private assets. Pin search paths and explicitly restrict execution for privileged functions. Never expose a privileged key in the browser. Validate all input server-side, render user text safely and enforce rate limits on authentication. Use secure headers configured for the real environment.
+• Preserve the v6 owner-only default. The Staff master directory never creates sign-in credentials. If the owner adds real operators, link individual authenticated accounts, enforce their exact permissions on the server, protect exports and search too, and record the real actor on every posting. An inactive account loses access. A checkbox must never pretend to protect data.
+• Keep security options inside the owner’s existing Settings area. Implement owner MFA with an authenticator app, secure recovery and session management. Provide optional approved-device mode with a configurable default of four active approvals for the intended three computers and one mobile. Verify a new device using an authorised owner action, support listing, last activity, revoking a lost device and secure replacement. Use durable server-side authorisation tied to the session or a device credential. Do not identify a device only by its browser name, IP or screen size. Test revocation against subsequent reads and writes. Avoid locking out the only owner while enabling protection.
+• The audit log is append-only and generated on the server. Record sensitive operations without passwords or key material. Restrict who can export personal data. Include a clear owner-only recovery guide and separation of test and production environments.
+
+15  RESPONSIVE DESIGN AND ACCESSIBILITY
+
+• At ≥921 px keep the collapsible sidebar. At ≤920 px switch to an overlay drawer with backdrop, close X, Escape and outside dismissal. At ≤780 px use a 63 px top bar, 17 px side padding and stacked form/summary. At ≤590 px use 14 px padding and at ≤380 px use 10 px padding. Keep location, search, notifications and account accessible, using compact icons when necessary.
+• Grid fidelity matters. Use four columns by default, three between 921 and 1030 px and from 591 to 795 px, four from 796 to 920 px when the sidebar is hidden, and two columns up to 590 px. At ≤590 px use 12 px gaps, 15 px corners, minimum 121 px height and 43 px icon panels. Hide key chips on phones. At ≤395 px use 116 px minimum height. At ≤370 px tighten gaps to 9 px and drop the arrow when necessary.
+• Avoid page-level horizontal overflow from 320 px up. Allow only wide data tables to scroll internally. Keep row actions, totals and PDF controls reachable. At ≤640 px stack shortcut key assignments with their Dashboard toggle. At ≤365 px stack the invoice’s two total cells. Use mobile-friendly decimal keyboards, visible focus, accessible labels and tooltips, adequate touch targets, readable contrasts and reduced motion. Preserve all actions on touch devices without relying on hover or drag.
+• Check 1440×900, 1366×768, 1024×768, 768×1024, 390×844, 360×800 and 320 px widths. Verify drawer, long party names, autocomplete, repeated packet lines, save and PDF preview. Keep text inside its container. Check the mobile keyboard never permanently hides a primary action.
+
+16  ACCEPTANCE TESTS WITH EXACT EXPECTED RESULTS
+
+Run these as isolated automated tests where possible. Never populate the real app with their fixtures. Implement tests against the actual code being shipped. Where a real backend or browser is unavailable, mark those tests pending.
+
+A. Start empty. Owner sees exactly 12 default widgets and 25 available actions in total. All 23 named navigation items including the two flyout parents exist, in the stated order. Each widget opens its exact destination. Reorder, unpin all, cancel a change, restore defaults, assign and clear a combo, reject Ctrl+K and duplicates, refresh and confirm persistence. Dashboard never shows totals or customer data.
+
+B. Recreate this three-line purchase or sale. All test dates and IDs are illustrative.
+• Stud, quantity 1, gross 100.000 g, packets 100 × 0.180 g and 100 × 0.210 g, purity 100%, making ₹50/g. Packet total 39.000 g, actual 61.000 g, fine 61.000 g, making ₹3,050.
+• Bracelet, 20 pieces at ₹1,000. Value ₹20,000, no billed weight or making.
+• Earrings, quantity 15, gross 77.000 g, packets 15 × 0.330 g, purity 100%, making ₹50/g. Packet weight 4.950 g, actual and fine 72.050 g, making ₹3,602.50.
+• Silver rates left blank. Gross 177.000 g, packets 43.950 g, Total silver weight 133.050 g, fine 133.050 g, silver amount ₹0, making ₹6,652.50, piece total ₹20,000 and Total amount ₹26,652.50. Both final numbers red.
+• Change both weighted lines to ₹85/g. Actual and fine stay 133.050 g. Silver amount ₹11,309.25 and Total amount ₹37,961.75. Only the amount is red. Clear the rates and confirm the first state returns. Verify entry summary, saved preview, downloaded PDF and reopened historical bill.
+• Confirm that the PDF category cells contain no item code, purchase/sale table has no Purity column, packets contain no word Manual or making charges and the rate column reads ₹50/g. Test a multipage invoice with many packet lines and long terms. Totals appear once together at the bottom of the last page.
+
+C. Rounding and discounts. 1.003 g × ₹125/g = ₹125.375, posted ₹125.38. 2.300 g × 92.5% = 2.1275 g, posted 2.128 g. ₹1,000.02 ÷ ₹120/g = 8.3335 g, posted 8.334 g. For 10.000 g actual at 92.5%, rate ₹100 with ₹25 silver discount and making ₹30/g with ₹10 making discount, expect 9.250 g fine, ₹975 metal, ₹290 making and ₹1,265 total. Compare exact integer or decimal reference results for 1.000 to 11.000 g every 0.001 g at rates ₹50, ₹77.25, ₹85, ₹99.95, ₹100 and ₹125. Require zero mismatches.
+
+D. Settlements. Invoice 100.000 g actual, 92.5% purity, ₹100/g, no other charge. The bill is ₹10,000. Physical fine movement is 92.500 g. Pay the linked ₹10,000. Expect ₹0 and 0.000 g still due, 0.000 g advance and no second cut. In a separate mixed bill add 40.000 g at 92.5% without a rate. The summary shows 140.000 g total actual, 40.000 g billed by weight, 37.000 g open fine and ₹10,000 priced. Paying only the rupees leaves exactly 37.000 g open fine.
+
+E. Gram-based sale with 30.000 g fine due and ₹1,500 making. A genuine rate cut of ₹3,000 at ₹100/g plus ₹1,500 making receives ₹4,500 and clears the party. Physical stock does not change during the payment. A discrepancy of ₹0.01 must block saving. Record a ₹400 expense. Net cash change is ₹4,100. Test the reverse direction, physical receipts, courier, piece settlements and advance adjustment. A ₹3,100 outgoing making payment against ₹3,050 payable must show ₹50 Advance paid in green. A remaining customer receivable must show red.
+
+F. Stock. Receive one 100 g piece on day 1, sell it on day 3, then attempt another sale dated day 2. Reject before commit. For one 20.000 g piece at 92.5% bought by weight, selling the last piece at a flat ₹3,000 must leave quantity 0, actual 0.000 g and fine 0.000 g. Verify independent Showroom and Warehouse balances, repeated lines, two racing last-piece sales, and authorised reversal with a reason.
+
+G. Reliability. Four independent sessions post four distinct expenses of ₹100, ₹200, ₹300 and ₹400 simultaneously. All four must persist exactly once with unique references and a ₹1,000 total on every device. Lose the acknowledgement after a save, retry the same ID, confirm one financial effect. Test network loss, refresh, expired session, retry, tab close, logout, reconnection and a book larger than 4 MB. Save a new entry without transmitting the book. Verify no lost draft or false success.
+
+H. Access and recovery. Verify a signed-out visitor sees no data. Verify disabled, unauthorised, wrong-workspace and revoked sessions cannot access protected records or PDFs. Test owner access, granted staff permissions, MFA and approved-device mode. In an isolated environment restore a backup, compare counts, totals, stock, references, private logos and at least one historical invoice. Never test restoration on the live ledger. Check filter and PDF consistency for all reports.
+
+17  FINAL DELIVERY
+
+Create a runnable project with frontend, server/API, Supabase migrations and policies, owner bootstrap instructions, storage rules, .env.example with placeholders, .gitignore, package manifest, lockfile, deployment configuration, test files and a clear README in simple Hinglish. Preserve working v6 conventions when importing existing code. For the v6 root build use node scripts/build.mjs and public as the output folder. If using Vite from scratch, set the correct new build command and dist output, and keep private files outside the served folder. Include npm run dev, npm run build and npm test. Ensure static output contains no backend files, SQL or private configuration. Confirm the production build can be hosted on Vercel with working API routes and refreshed deep links.
+
+If a Supabase project is unavailable during generation, build a separate explicit development preview that opens the same empty interface behind a clearly labelled local preview action, uses isolated temporary state, cannot access real accounts and is disabled in production. Keep all production authentication checks. Do not show fake “Connected”, “Saved to Supabase” or “Backup successful” states. Missing production configuration must fail closed. Do not ask for any secret in chat.
+
+README must explain fresh install, isolated preview, owner creation, Supabase SQL order, environment variables, private GitHub source upload, Vercel import/root/build/output, device enrolment and recovery, daily backup and restore, testing and rollback. Quote the actual values for build and output used in this generated project. Clearly distinguish local tests from live integration tests.
+
+Before finishing compare every section to your implementation. Fix missing options, broken buttons, layout differences, inconsistent calculations and test failures. Give a short handover listing files implemented, commands actually run, test evidence, any external setup still required and anything unverified. Do not announce production readiness until real Supabase, recovery and multi-device testing pass.
+
+If work is interrupted, resume from the first incomplete requirement, preserve everything already working and continue through section 17. Build the application now.

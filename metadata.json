@@ -1,0 +1,8 @@
+{
+  "name": "Remix Silverdesk part 2 ",
+  "description": "Private jewellery showroom and warehouse accounting application with exact decimal bookkeeping, multi-device sync, and A4 PDF reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
